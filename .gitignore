@@ -1,0 +1,38 @@
+# Embedded git repo di Workflow-CI (push sebagai file biasa)
+Workflow-CI/.git/
+
+# Dataset besar - jangan diupload (gunakan link Kaggle di README)
+dataset_raw/
+preprocessing/dataset_preprocessing/
+Membangun_model/dataset_preprocessing/
+Workflow-CI/MLProject/dataset_preprocessing/
+
+# File submission zip
+*.zip
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# MLflow local runs
+mlruns/
+mlartifacts/
+
+# Environment variables (jika ada)
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter checkpoint
+.ipynb_checkpoints/

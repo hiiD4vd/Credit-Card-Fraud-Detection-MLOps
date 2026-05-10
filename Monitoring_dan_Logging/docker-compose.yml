@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. FastAPI Inference Server
+  inference:
+    build:
+      context: .
+      dockerfile: Dockerfile.inference
+    container_name: fraud-inference-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # 2. Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: fraud-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    depends_on:
+      - inference
+    restart: unless-stopped
+
+  # 3. Grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: fraud-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-storage:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  grafana-storage:

@@ -1,0 +1,33 @@
+groups:
+  - name: fraud_detection_alerts
+    rules:
+
+      - alert: FraudAPIDown
+        expr: up{job="fraud-detection-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Fraud Detection API is DOWN"
+          description: "The fraud detection API has been unreachable for more than 30 seconds."
+
+      - alert: HighFraudRate
+        expr: |
+          (rate(fraud_predictions_total[5m]) / 
+          (rate(fraud_predictions_total[5m]) + rate(non_fraud_predictions_total[5m]))) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Fraud Rate Detected"
+          description: "More than 50% of transactions in the last 5 minutes are flagged as fraud. Possible attack!"
+
+      - alert: HighAPILatency
+        expr: |
+          histogram_quantile(0.95, rate(fraud_api_request_duration_seconds_bucket[5m])) > 2.0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API Latency"
+          description: "95th percentile API latency is above 2 seconds for the last 2 minutes."
