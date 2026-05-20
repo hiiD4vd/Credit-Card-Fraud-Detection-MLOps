@@ -13,8 +13,8 @@ groups:
 
       - alert: HighFraudRate
         expr: |
-          (rate(fraud_predictions_total[5m]) / 
-          (rate(fraud_predictions_total[5m]) + rate(non_fraud_predictions_total[5m]))) > 0.5
+          (rate(model_fraud_detected_total[5m]) / 
+          (rate(model_fraud_detected_total[5m]) + rate(model_non_fraud_detected_total[5m]))) > 0.5
         for: 1m
         labels:
           severity: warning
@@ -24,7 +24,7 @@ groups:
 
       - alert: HighAPILatency
         expr: |
-          histogram_quantile(0.95, rate(fraud_api_request_duration_seconds_bucket[5m])) > 2.0
+          histogram_quantile(0.95, rate(model_inference_duration_seconds_bucket[5m])) > 2.0
         for: 2m
         labels:
           severity: warning
