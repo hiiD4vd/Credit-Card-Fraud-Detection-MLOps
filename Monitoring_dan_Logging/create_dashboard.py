@@ -29,33 +29,33 @@ dashboard_json = {
     "panels": [
       {
         "type": "stat",
-        "title": "Jumlah Request API Model",
+        "title": "Total HTTP Requests",
         "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
-        "targets": [ { "expr": "model_inference_requests_total" } ]
+        "targets": [ { "expr": "http_requests_total" } ]
       },
       {
         "type": "stat",
-        "title": "Jumlah Fraud Terdeteksi",
+        "title": "Throughput (Requests/sec)",
         "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 },
-        "targets": [ { "expr": "model_fraud_detected_total" } ]
+        "targets": [ { "expr": "rate(http_requests_throughput_total[1m])" } ]
       },
       {
         "type": "timeseries",
-        "title": "Rata-rata Probabilitas Fraud",
+        "title": "API Request Latency",
         "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 },
-        "targets": [ { "expr": "model_fraud_probability_average" } ]
+        "targets": [ { "expr": "rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds_count[1m])" } ]
       },
       {
         "type": "timeseries",
-        "title": "Penggunaan CPU",
+        "title": "System CPU Usage (%)",
         "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
-        "targets": [ { "expr": "rate(process_cpu_seconds_total[1m])" } ]
+        "targets": [ { "expr": "system_cpu_usage" } ]
       },
       {
         "type": "timeseries",
-        "title": "Penggunaan RAM",
+        "title": "System RAM Usage (%)",
         "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
-        "targets": [ { "expr": "process_resident_memory_bytes" } ]
+        "targets": [ { "expr": "system_ram_usage" } ]
       }
     ]
   },

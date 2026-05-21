@@ -1,16 +1,6 @@
 version: '3.8'
 
 services:
-  # 1. FastAPI Inference Server
-  inference:
-    build:
-      context: .
-      dockerfile: Dockerfile.inference
-    container_name: fraud-inference-api
-    ports:
-      - "8000:8000"
-    restart: unless-stopped
-
   # 2. Prometheus
   prometheus:
     image: prom/prometheus:latest
@@ -22,8 +12,6 @@ services:
       - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
-    depends_on:
-      - inference
     restart: unless-stopped
 
   # 3. Grafana

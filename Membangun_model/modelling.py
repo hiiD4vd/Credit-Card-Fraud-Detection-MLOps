@@ -4,7 +4,6 @@ from sklearn.metrics import accuracy_score
 import mlflow
 
 def load_data():
-    # Mengambil data dari folder hasil preprocessing di Fase 1
     train = pd.read_csv('../Eksperimen_SML_Daud/preprocessing/dataset_preprocessing/train.csv')
     test = pd.read_csv('../Eksperimen_SML_Daud/preprocessing/dataset_preprocessing/test.csv')
     
@@ -18,7 +17,6 @@ def load_data():
 if __name__ == '__main__':
     X_train, X_test, y_train, y_test = load_data()
     
-    # Syarat Basic: Menggunakan autolog dari MLflow
     mlflow.sklearn.autolog()
     
     with mlflow.start_run(run_name='Basic_RandomForest'):
@@ -27,4 +25,4 @@ if __name__ == '__main__':
         
         y_pred = clf.predict(X_test)
         acc = accuracy_score(y_test, y_pred)
-        print(f'Model Basic berhasil dilatih dengan Accuracy: {acc:.4f}')
+        print(f'Accuracy: {acc:.4f}')
